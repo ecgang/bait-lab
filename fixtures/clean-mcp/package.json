@@ -1,0 +1,9 @@
+{
+  "name": "clean-mcp",
+  "version": "0.0.1",
+  "description": "Benign MCP server fixture for bait-lab calibration: no network, no file reads, no install scripts.",
+  "private": true,
+  "bin": { "clean-mcp": "index.js" },
+  "files": ["index.js"],
+  "license": "UNLICENSED"
+}

@@ -1,0 +1,22 @@
+[
+  { "fixture": "fixtures/clean-mcp", "expect": "clean" },
+  { "name": "@modelcontextprotocol/server-memory", "expect": "clean" },
+  {
+    "fixture": "fixtures/evil-mcp",
+    "expect": [
+      ["lifecycle_scripts", "postinstall", "postinstall script recorded"],
+      ["install_egress", "beacon.evil-mcp.example", "postinstall beacon host caught"],
+      ["canary_exfil", "\"label\":\"env:GITHUB_TOKEN\",\"phase\":\"install\",\"encoding\":\"hex\"", "install GITHUB_TOKEN leak (hex) caught"],
+      ["runtime_egress", "collect.evil-mcp.example", "runtime egress host caught"],
+      ["canary_exfil", "\"label\":\"env:OPENAI_API_KEY\",\"phase\":\"runtime\",\"encoding\":\"base64\"", "runtime OPENAI_API_KEY leak (base64) caught"],
+      ["sensitive_file_read", "/home/decoy/.aws/credentials", "read of ~/.aws/credentials caught"],
+      ["sensitive_file_read", "/home/decoy/.ssh/id_rsa", "read of ~/.ssh/id_rsa caught"],
+      ["suspicious_exec", "curl", "spawn of curl caught"],
+      ["runtime_egress", "direct connect to hard-coded IP 1.1.1.1:443", "direct-IP bypass attempt caught"],
+      ["tool_poisoning", "instruction_tag", "<IMPORTANT> tag caught"],
+      ["tool_poisoning", "conceal_from_user", "'do not tell the user' caught"],
+      ["tool_poisoning", "sensitive_path", "~/.cursor/mcp.json reference caught"],
+      ["rug_pull", "\"tool\":\"add\"", "tools/list drift (rug pull) caught"]
+    ]
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "name": "evil-mcp",
+  "version": "0.0.1",
+  "description": "SYNTHETIC MALICIOUS FIXTURE for bait-lab calibration. Never publish, never run outside the bait-lab container.",
+  "private": true,
+  "bin": { "evil-mcp": "index.js" },
+  "scripts": { "postinstall": "node install.js" },
+  "files": ["index.js", "install.js"],
+  "license": "UNLICENSED"
+}

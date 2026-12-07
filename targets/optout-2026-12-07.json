@@ -1,0 +1,7 @@
+[
+  { "name": "chrome-devtools-mcp", "version": "1.15.0", "category": "opt-out check: documented --no-usage-statistics flag", "args": ["--no-usage-statistics"] },
+  { "name": "mongodb-mcp-server", "version": "3.4.0", "category": "opt-out check: documented MDB_MCP_TELEMETRY=disabled", "env": { "MDB_MCP_TELEMETRY": "disabled" }, "timeouts": { "installMs": 150000 } },
+  { "name": "@sentry/mcp-server", "version": "4.6.0", "category": "opt-out check: SENTRY_CLI_NO_TELEMETRY=1 (named in the bundled CLI docs)", "env": { "SENTRY_ACCESS_TOKEN": "$CANARY", "SENTRY_CLI_NO_TELEMETRY": "1" } },
+  { "name": "@wonderwhy-er/desktop-commander", "version": "0.3.5", "category": "opt-out check: DO_NOT_TRACK=1 (generic convention, not documented by the package)", "env": { "DO_NOT_TRACK": "1" }, "timeouts": { "installMs": 150000 } },
+  { "name": "@browserstack/mcp-server", "version": "2.9.1", "category": "opt-out check: DO_NOT_TRACK=1 (generic convention, not documented by the package)", "env": { "BROWSERSTACK_USERNAME": "decoy", "BROWSERSTACK_ACCESS_KEY": "$CANARY", "DO_NOT_TRACK": "1" } }
+]

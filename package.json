@@ -1,0 +1,20 @@
+{
+  "name": "bait-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Docker canary detonation lab for npm MCP servers — isolates install and startup traffic, records strace and decrypted requests, and checks for secret exfiltration.",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "verify": "bash reports/verify-public-findings.sh",
+    "build": "node src/cli.mjs build",
+    "calibrate": "node src/cli.mjs calibrate",
+    "cleanup": "node src/cli.mjs cleanup"
+  },
+  "devDependencies": {
+    "vitest": "^4.1.12"
+  }
+}
